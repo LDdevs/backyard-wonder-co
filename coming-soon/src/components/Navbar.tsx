@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useBasket } from "@/components/BasketContext";
 import { useTheme } from "@/components/ThemeContext";
+import Image from "next/image";
 
 export default function Navbar() {
   const { basketCount } = useBasket();
@@ -13,36 +14,55 @@ export default function Navbar() {
   const closeMenu = () => setMobileMenuOpen(false);
 
   const shopLink = `
-        rounded-full border border-white/10 bg-white/5
-        px-4 py-2 text-sm font-semibold text-white
-        backdrop-blur-md transition-all duration-300
-        hover:border-green-400/40 hover:bg-green-400/10
-        hover:text-green-300
-    `;
+  rounded-full border border-white/10 bg-white/5
+  px-3 py-2 text-sm font-semibold text-white
+  backdrop-blur-md transition-all duration-300
+  hover:border-green-400/40 hover:bg-green-400/10
+  hover:text-green-300
+`;
 
   const effectsLabel = effectsEnabled
     ? "Turn off animations and ambience"
     : "Turn on animations and ambience";
 
   return (
-    <header className="
-            fixed top-0 left-0 w-full z-30
-            border-b border-white/10
-            bg-neutral-950/85 backdrop-blur-xl
-            px-4 py-3 sm:px-6 sm:py-4
+    <header className="         
+    fixed top-0 left-0 w-full z-30
+    h-20
+    border-b border-white/10
+    bg-neutral-950/85 backdrop-blur-xl
+    px-4 sm:px-6
         ">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex h-full items-center justify-between gap-3">
         <Link
           href="/"
           onClick={closeMenu}
-          className="font-bold tracking-wide text-base sm:text-lg whitespace-nowrap"
+          className="shrink-0"
         >
-          🐺 Little Wolf Pack
+          {/* Desktop wordmark */}
+          <Image
+            src="/BrandWordmark.svg"
+            alt="Backyard Wonder Co."
+            width={200}
+            height={80}
+            priority
+            className="hidden lg:block h-auto w-32 xl:w-40"
+          />
+
+          {/* Mobile and tablet icon */}
+          <Image
+            src="/Brand Icon.svg"
+            alt="Backyard Wonder Co."
+            width={64}
+            height={64}
+            priority
+            className="block lg:hidden h-14 w-14 object-contain"
+          />
         </Link>
 
-        <nav className="hidden sm:flex items-center gap-3">
+        <nav className="hidden lg:flex items-center gap-2 xl:gap-3">
           <Link href="/scouts-corner" className={shopLink}>
-            🌲 Scout&apos;s Corner
+            🐺 Scout&apos;s Corner
           </Link>
           <Link href="/shop" className={shopLink}>
             Shop
@@ -72,11 +92,11 @@ export default function Navbar() {
               transition
             "
           >
-            Join Pack
+            Join the Adventure
           </button>
         </nav>
 
-        <div className="flex sm:hidden items-center gap-2">
+        <div className="flex lg:hidden items-center gap-2">
           <button
             type="button"
             onClick={toggleEffects}

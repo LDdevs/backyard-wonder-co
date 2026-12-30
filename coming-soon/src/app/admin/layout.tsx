@@ -64,7 +64,7 @@ export default function AdminLayout({
 
                 <div>
                     <h1 className="text-xl font-black">
-                        Little Wolf CMS
+                        Backyard Wonder Co. CMS
                     </h1>
                     <p className="text-neutral-500 text-xs mt-1">
                         Creative Control Center
@@ -123,7 +123,7 @@ export default function AdminLayout({
                 <div className="relative z-10 mb-10">
 
                     <h1 className="text-3xl font-black tracking-tight">
-                        Little Wolf CMS
+                        Backyard Wonder Co. CMS
                     </h1>
 
                     <p className="text-neutral-500 text-sm mt-2 leading-relaxed">

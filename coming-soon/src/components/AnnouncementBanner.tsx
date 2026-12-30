@@ -73,10 +73,10 @@ export default function AnnouncementBanner() {
             }}
             className="
                 fixed
-                top-[70px]
+                top-[80px]
                 left-0
                 w-full
-                z-[90]
+                z-40
                 border-b
                 border-green-400/20
                 backdrop-blur-xl
@@ -86,8 +86,8 @@ export default function AnnouncementBanner() {
             "
         >
             <p className="text-xs sm:text-sm font-medium tracking-wide">
-                🌿 {announcement.message} 🌿
+                📣 {announcement.message} 📣
             </p>
-        </div>
+        </div >
     );
 }

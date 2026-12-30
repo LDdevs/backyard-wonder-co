@@ -51,7 +51,7 @@ export default function AdminDashboardPage() {
         </h1>
 
         <p className="text-neutral-400 text-lg max-w-2xl leading-relaxed">
-          Manage your Little Wolf Club experience, storytelling sections,
+          Manage your Backyard Wonder Co. experience, storytelling sections,
           visuals, and future adventures from one place.
         </p>
 

@@ -178,82 +178,105 @@ export default function HomePage() {
         {/* ========================================= */}
         {/* HERO */}
         {/* ========================================= */}
-        <section className="min-h-[90vh] flex flex-col items-center justify-center px-6 text-center max-w-5xl mx-auto">
 
+        <section className="relative isolate min-h-[90vh] flex flex-col items-center justify-center px-5 sm:px-8 py-28 sm:py-32 text-center max-w-6xl mx-auto">
+
+
+
+          {/* Eyebrow */}
           <div className="mb-6">
-            <span className="uppercase tracking-[0.35em] text-green-400 text-xs sm:text-sm">
-              Adventure Awaits, Are you ready?
+            <span className="inline-flex items-center gap-2 rounded-full border border-green-400/20 bg-green-400/10 px-5 py-2 uppercase tracking-[0.2em] text-green-300 text-xs sm:text-sm backdrop-blur-md">
+              <span>✦</span>
+              Where little minds grow wild
+              <span>✦</span>
             </span>
           </div>
 
-          <h1 className="text-6xl md:text-8xl font-black tracking-tight leading-[0.95] mb-8">
-
-            <span className="bg-linear-to-b from-white to-neutral-500 bg-clip-text text-transparent">
+          {/* Main heading */}
+          {/* <h1 className="max-w-5xl text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-tight leading-[1.08] mb-7">
+            <span className="bg-linear-to-b from-white via-white to-green-200 bg-clip-text text-transparent">
               {content.hero.title}
             </span>
+          </h1> */}
 
-          </h1>
+          {/* Main brand logo */}
+          <div className="mb-8 w-full flex justify-center">
+            <h1 className="sr-only">
+              {content.hero.title}
+            </h1>
 
-          <p className="text-neutral-300 text-xl leading-relaxed max-w-2xl mx-auto mb-12">
+            <Image
+              src="/Primary Logo.svg"
+              alt="Backyard Wonder Co."
+              width={600}
+              height={400}
+              priority
+              className="w-56 sm:w-72 md:w-80 lg:w-88 h-auto object-contain drop-shadow-[0_10px_35px_rgba(0,0,0,0.35)]"
+            />
+          </div>
+
+          {/* Description */}
+          <p className="text-neutral-200 text-base sm:text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-10">
             {content.hero.subtitle}
           </p>
 
-          <button
-            onClick={() => {
-              setShowWaitlist(true);
-              setSignupStatus("idle");
-            }}
-            className="
-              group
-              relative
-              overflow-hidden
-              rounded-full
-              px-8
-              py-4
-              bg-green-400
-              text-black
-              font-semibold
-              transition-all
-              duration-300
-              hover:scale-105
-              hover:shadow-[0_0_50px_rgba(74,222,128,0.35)]
-            "
-          >
+          {/* Buttons */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
 
-            <span className="relative z-10">
-              {content.hero.cta}
-            </span>
+            <button
+              onClick={() => {
+                setShowWaitlist(true);
+                setSignupStatus("idle");
+                setSignupMessage("");
+              }}
+              className="
+        group relative overflow-hidden
+        rounded-full px-8 py-4
+        bg-green-400 text-black font-bold
+        shadow-[0_0_30px_rgba(74,222,128,0.15)]
+        transition-all duration-300
+        hover:scale-105
+        hover:bg-green-300
+        hover:shadow-[0_0_50px_rgba(74,222,128,0.35)]
+      "
+            >
+              <span className="relative z-10">
+                {content.hero.cta} <span aria-hidden="true">→</span>
+              </span>
+            </button>
 
-            {/* 🌟 glow layer */}
-            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/10" />
+            <Link
+              href="/scouts-corner"
+              className="
+        inline-flex items-center gap-2
+        rounded-full px-8 py-4
+        border border-white/20
+        bg-white/5 backdrop-blur-md
+        text-white font-semibold
+        transition-all duration-300
+        hover:bg-white/10
+        hover:border-green-400/40
+      "
+            >
+              Meet Scout <span aria-hidden="true">🐺</span>
+            </Link>
 
-          </button>
+          </div>
 
+          {/* Little brand message */}
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm tracking-wider text-neutral-300">
+            <span>CREATIVITY</span>
+            <span className="text-green-400">✦</span>
+            <span>DISCOVERY</span>
+            <span className="text-green-400">✦</span>
+            <span>ADVENTURE</span>
+          </div>
 
-          {/* <Link
-          href="/shop"
-          className="
-            rounded-full
-            border border-white/10
-            bg-white/5
-            px-4 py-2
-            text-sm font-semibold
-            text-white
-            backdrop-blur-md
-            transition-all duration-300
-            hover:border-green-400/40
-            hover:bg-green-400/10
-            hover:text-green-300
-            hover:shadow-[0_0_25px_rgba(74,222,128,0.15)]
-          "
-        >
-          Shop
-        </Link> */}
-
-          {/* ✨ floating glow */}
-          <div className="absolute blur-3xl opacity-20 bg-green-400/20 w-125 h-125 rounded-full -z-10" />
+          {/* Ambient glow */}
+          <div className="absolute -z-10 w-64 h-64 sm:w-96 sm:h-96 rounded-full bg-green-400/15 blur-3xl pointer-events-none" />
 
         </section>
+
 
         {/* divider */}
         <div className="h-px bg-linear-to-r from-transparent via-white/10 to-transparent max-w-5xl mx-auto" />

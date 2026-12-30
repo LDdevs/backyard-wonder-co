@@ -84,7 +84,7 @@ export default function ShopPage() {
 
                     <h1 className="text-5xl font-black tracking-tight sm:text-7xl lg:text-8xl">
                         <span className="block bg-gradient-to-b from-white via-neutral-100 to-neutral-400 bg-clip-text pb-2 text-transparent">
-                            The Pack Shop
+                            The Backyard Wonder Shop
                         </span>
                         <span className="mt-2 block text-3xl sm:text-4xl">
                             <span className="text-green-300">Wild</span>{" "}

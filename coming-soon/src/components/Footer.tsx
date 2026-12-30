@@ -14,7 +14,7 @@ export default function Footer() {
 
                 {/* 🌿 Brand */}
                 <div className="text-sm text-neutral-400">
-                    © {new Date().getFullYear()} Little Wolf Pack
+                    © {new Date().getFullYear()} Backyard Wonder Co.
                 </div>
 
                 {/* 🧭 Links */}
